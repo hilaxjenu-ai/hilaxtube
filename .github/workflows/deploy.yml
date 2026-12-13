@@ -27,18 +27,15 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-
       - name: Prepare static site root
         run: |
           mkdir -p _site
           cp index.html _site/index.html
-          cp HilaxTube-Blogger-Theme-v4_4-download.xml _site/HilaxTube-Blogger-Theme-v4_4-download.xml
+          if [ -f "HilaxTube-Blogger-Theme-v4_4-download.xml" ]; then
+            cp HilaxTube-Blogger-Theme-v4_4-download.xml _site/HilaxTube-Blogger-Theme-v4_4-download.xml
+          fi
 
-      - name: Re-upload _site artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "_site"
